@@ -1,201 +1,209 @@
-/* --- GLOBAL THEME & CUSTOM CURSOR --- */
+/* =========================================
+   ULTRA-PREMIUM "ETHEREAL DARK" UI (AWARD-WINNING STYLE)
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Outfit:wght@300;400;600&display=swap');
+
 * {
   margin: 0; padding: 0; box-sizing: border-box;
-  cursor: none !important;
+  cursor: none !important; /* Cursor wapas hide kiya taaki custom cursor dikhe */
 }
 
 body {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Outfit', sans-serif !important;
+  background-color: #000000; 
+  color: #e0d5b5;
   overflow-x: hidden;
-  transition: background-color 0.5s, color 0.5s;
+  min-height: 100vh;
 }
 
-/* --- DARK THEME --- */
-body.dark {
-  background-color: #0d0d0d;
-  color: #f4e4bc;
-}
-body.dark .parchment-card {
-  background: linear-gradient(135deg, rgba(30,30,30,0.95) 0%, rgba(15,15,15,0.95) 100%);
-  border: 1px solid #d4af37;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
+h1, h2, h3, .title-glow, label, button, .cinzel-text {
+  font-family: 'Cinzel', serif !important;
 }
 
-/* --- BOLD HEADINGS & ATTRACTION --- */
-h2 {
-  font-weight: 900 !important;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8); /* 3D Shadow effect */
-}
-
-/* Navbar Title Attraction */
-.title-glow {
-  position: relative;
-  display: inline-block;
-  text-transform: uppercase;
-  color: #d4af37;
-  font-family: 'Cinzel', serif;
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 1), 0 0 15px rgba(212, 175, 55, 0.6); /* Chamakta hua shadow */
-}
-
-/* CUSTOM CURSOR */
+/* --- CUSTOM GOLDEN CURSOR (Wapas Aa Gaya!) --- */
 .cursor-dot {
-  width: 4px; height: 4px; background-color: #d4af37;
+  width: 5px; height: 5px; background-color: #d4af37;
   position: fixed; border-radius: 50%; pointer-events: none;
   z-index: 9999; transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px #d4af37;
 }
 .cursor-ring {
-  width: 30px; height: 30px; border: 2px solid #d4af37;
+  width: 35px; height: 35px; border: 2px solid rgba(212, 175, 55, 0.6);
   position: fixed; border-radius: 50%; pointer-events: none;
   z-index: 9998; transform: translate(-50%, -50%);
-  transition: width 0.1s, height 0.1s;
+  transition: width 0.15s ease-out, height 0.15s ease-out;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
 }
 
-/* CHOTA ROTATING GOLA */
-.title-container {
-  display: flex; align-items: center; gap: 10px; position: relative;
+/* --- PREMIUM TEXT GRADIENTS --- */
+h2, h3, .title-glow {
+  background: linear-gradient(to right, #d4af37, #fff6d9, #d4af37) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-size: 200% auto !important;
+  animation: shine 5s linear infinite !important;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.2) !important;
+  letter-spacing: 1.5px !important;
 }
-.small-gola {
-  position: absolute; left: -5px; width: 38px; height: 38px;
-  border: 1px dashed #d4af37; border-radius: 50%;
-  animation: spinSlow 8s linear infinite; z-index: 1;
-}
-@keyframes spinSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes shine { to { background-position: 200% center; } }
 
-/* RUNNING HORSE LOADER */
-.horse-loader {
-  font-size: 3rem; display: inline-block; animation: gallop 0.8s infinite alternate;
+/* --- INVISIBLE ACRYLIC NAVBAR --- */
+nav {
+  background: rgba(10, 10, 10, 0.2) !important;
+  backdrop-filter: blur(40px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(150%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8) !important;
+  padding: 20px 40px !important;
 }
-@keyframes gallop { 0% { transform: translateY(0) rotate(-10deg); } 100% { transform: translateY(-15px) rotate(10deg); } }
 
+/* --- NEO-ACRYLIC GLASS CARDS --- */
 .parchment-card {
-  padding: 20px; border-radius: 8px; transition: transform 0.3s ease; position: relative; z-index: 5; 
+  background: rgba(20, 20, 22, 0.3) !important;
+  backdrop-filter: blur(25px) !important;
+  -webkit-backdrop-filter: blur(25px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+  padding: 40px !important;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+.parchment-card:hover {
+  transform: translateY(-8px) scale(1.01) !important;
+  border-color: rgba(212, 175, 55, 0.5) !important;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9), 0 0 40px rgba(212, 175, 55, 0.15) !important;
+  background: rgba(25, 25, 28, 0.5) !important;
 }
 
-/* --- CLICK BLOOD SPLASH ANIMATION --- */
-.blood-splash {
-  position: fixed;
-  width: 15px; height: 15px;
-  background-color: #8b0000;
-  border-radius: 50% 50% 50% 0;
-  transform: translate(-50%, -50%) rotate(-45deg) scale(0);
-  pointer-events: none;
-  z-index: 9999;
-  animation: splashAnim 0.4s ease-out forwards;
+/* --- GHOST INPUTS --- */
+input, select, textarea {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: none !important;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.2) !important;
+  border-radius: 8px 8px 0 0 !important;
+  color: #fff !important;
+  padding: 16px 20px !important;
+  transition: all 0.4s ease !important;
+  font-size: 1.1rem !important;
+  width: 100%;
 }
-@keyframes splashAnim {
-  0% { transform: translate(-50%, -50%) rotate(-45deg) scale(0.5); opacity: 1; }
-  100% { transform: translate(-50%, -10px) rotate(-45deg) scale(1.5); opacity: 0; }
+input:focus, select:focus, textarea:focus {
+  background: rgba(20, 20, 20, 0.8) !important;
+  border-bottom: 2px solid #d4af37 !important;
+  box-shadow: inset 0 -30px 30px -30px rgba(212, 175, 55, 0.2) !important;
+  outline: none !important;
 }
 
-/* --- EPIC GOT THEME BACKGROUND: FIRE AND ICE --- */
+/* --- LIQUID GLOW BUTTONS --- */
+button[style*="8b0000"] {
+  border-radius: 50px !important;
+  background: linear-gradient(90deg, #5a0000, #8b0000, #b30000, #8b0000) !important;
+  background-size: 300% !important;
+  box-shadow: 0 10px 30px rgba(139, 0, 0, 0.4) !important;
+  border: none !important;
+  color: #fff !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  font-weight: 800 !important;
+  padding: 18px 30px !important;
+  transition: all 0.4s ease !important;
+}
+button[style*="8b0000"]:hover {
+  animation: liquidBg 3s linear infinite !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 15px 40px rgba(139, 0, 0, 0.7), 0 0 20px rgba(255, 50, 50, 0.4) !important;
+}
+@keyframes liquidBg { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+button[style*="transparent"] {
+  border-radius: 50px !important;
+  border: 1px solid rgba(212, 175, 55, 0.5) !important;
+  background: transparent !important;
+  padding: 18px 30px !important;
+  transition: all 0.3s ease !important;
+}
+button[style*="transparent"]:hover {
+  background: rgba(212, 175, 55, 0.1) !important;
+  border-color: #d4af37 !important;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2) !important;
+}
+
+/* --- HOLOGRAPHIC AVATAR --- */
+img[alt="Profile"], img[alt="Preview"] {
+  border-radius: 50% !important;
+  border: 2px solid transparent !important;
+  background: linear-gradient(#000, #000) padding-box, linear-gradient(135deg, #d4af37, #8b0000, #0f4c75) border-box !important;
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), inset 0 0 20px rgba(0,0,0,0.8) !important;
+  padding: 5px !important;
+  transition: all 0.5s ease !important;
+}
+img[alt="Profile"]:hover { transform: scale(1.08) !important; box-shadow: 0 0 60px rgba(212, 175, 55, 0.6) !important; }
+
+/* =========================================
+   NEW MAGICAL BACKGROUND (RISING ASHES & MIST)
+========================================= */
 .snow-container {
-  position: fixed;
-  top: 0; left: 0; width: 100vw; height: 100vh;
-  pointer-events: none; z-index: -1;
-  background-color: #050505; /* Deep dark scary night */
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: -1; 
+  background-color: #030102; 
   background-image: 
-    radial-gradient(circle at 50% 100%, rgba(139, 0, 0, 0.25) 0%, transparent 60%),
-    radial-gradient(circle at 50% 0%, rgba(10, 25, 50, 0.4) 0%, transparent 60%);
+    radial-gradient(ellipse at top right, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+  overflow: hidden;
 }
 
-/* Ice: Falling Snow */
+/* Ethereal Mist Moving Around */
 .snow-container::before {
-  content: "";
-  position: absolute;
-  top: -100vh; left: 0; right: 0; bottom: 0;
-  background-image: 
-    radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px),
-    radial-gradient(circle, rgba(255,255,255,0.5) 2px, transparent 2px);
-  background-size: 100px 100px, 200px 200px;
-  background-position: 0 0, 50px 50px;
-  animation: epicSnow 15s linear infinite;
-  opacity: 0.5;
+  content: ""; position: absolute; top: -50%; left: -50%; width: 200vw; height: 200vh;
+  background: radial-gradient(circle at center, rgba(30, 10, 10, 0.4) 0%, transparent 60%);
+  animation: mistSwirl 25s ease-in-out infinite alternate;
+  filter: blur(60px);
 }
 
-/* Fire: Rising Embers (Chingari) */
+/* Ascending Dragon Ashes & Golden Sparks */
 .snow-container::after {
-  content: "";
-  position: absolute;
-  top: 0; left: -100vw; right: 0; bottom: -100vh;
+  content: ""; position: absolute; top: 0; left: 0; width: 100vw; height: 200vh;
   background-image: 
-    radial-gradient(circle, #ff4500 2px, transparent 3px),
-    radial-gradient(circle, #ffa500 1px, transparent 2px);
-  background-size: 150px 150px, 250px 250px;
-  background-position: 0 0, 75px 75px;
-  animation: epicEmbers 20s linear infinite;
-  opacity: 0.6;
-  filter: blur(1px);
+    radial-gradient(circle, rgba(212, 175, 55, 0.9) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(255, 69, 0, 0.7) 2.5px, transparent 3.5px);
+  background-size: 90px 90px, 160px 160px;
+  background-position: 0 0, 40px 60px;
+  animation: ashesRise 12s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(212, 175, 55, 1)); /* Bright glow on sparks */
+  opacity: 0.7;
 }
 
-@keyframes epicSnow {
+@keyframes mistSwirl {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(10vw, 10vh) scale(1.2); }
+}
+@keyframes ashesRise {
   0% { transform: translateY(0); }
-  100% { transform: translateY(100vh); }
-}
-
-@keyframes epicEmbers {
-  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
-  10% { opacity: 0.8; }
-  90% { opacity: 0.8; }
-  100% { transform: translateY(0) translateX(50px); opacity: 0; }
+  100% { transform: translateY(-100vh); }
 }
 
 /* =========================================
-   MOBILE RESPONSIVENESS (PHONES & TABLETS)
+   MOBILE RESPONSIVENESS (PERFECT FIT)
 ========================================= */
 @media screen and (max-width: 768px) {
-  /* Mobile me custom cursor hata do (Phones me touch hota hai) */
+  /* Phone pe touch ke liye cursor normal kardo aur custom wala hata do */
   * { cursor: auto !important; }
   .cursor-dot, .cursor-ring, .blood-splash { display: none !important; }
 
-  /* Navbar Fixes (Items ko line me laane ke liye) */
-  nav {
-    flex-direction: column !important;
-    padding: 15px 10px !important;
-    text-align: center;
-  }
-  nav .title-container { 
-    margin-bottom: 10px; 
-    justify-content: center;
-  }
-  nav .title-glow { font-size: 1.5rem !important; }
-  nav > div {
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 12px !important;
-  }
-  nav a { font-size: 0.95rem !important; }
+  nav { flex-direction: column !important; padding: 20px 15px !important; text-align: center; }
+  nav .title-container { margin-bottom: 20px; justify-content: center; }
+  nav > div { flex-wrap: wrap !important; justify-content: center !important; gap: 15px !important; }
 
-  /* Global Spacing for Mobile */
-  main { padding: 10px !important; }
-  .parchment-card { padding: 20px 15px !important; }
-  h2 { font-size: 1.8rem !important; text-align: center; }
+  main { padding: 15px !important; }
+  .parchment-card { padding: 30px 20px !important; border-radius: 20px !important; }
+  h2 { font-size: 2.2rem !important; margin-bottom: 25px !important; }
   
-  /* Home Page Memory Card Fix */
-  .parchment-card > div[style*="borderBottom"] {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 10px !important;
-  }
-  .parchment-card h3 { font-size: 1.5rem !important; }
+  form > div[style*="display: flex"] { flex-direction: column !important; gap: 15px !important; }
+  form > div > button { width: 100% !important; margin-bottom: 10px; }
 
-  /* Forms Fix (Date/House aur Buttons ko upar-neeche stack karna) */
-  form > div[style*="display: flex"] {
-    flex-direction: column !important;
-    gap: 10px !important;
-  }
-  
-  /* Upload/URL Buttons width full for touch */
-  form > div > button { 
-    width: 100% !important; 
-  }
-  
-  /* Live Preview Image in mobile */
-  img[alt="Preview"], img[alt="Profile"] {
-    max-width: 100%;
-    height: auto;
-  }
+  .parchment-card > div[style*="borderBottom"] { flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; }
+  img[alt="Profile"] { width: 130px !important; height: 130px !important; }
 }
